@@ -127,7 +127,8 @@ section {
 
   img {
     width: 100%;
-    padding-top: 2rem;
+    margin-top: 2rem;
+    user-select: none;
   }
 
   .vehicle-render {
@@ -171,11 +172,13 @@ section {
   }
 
   p {
+    word-wrap: break-word;
+    text-wrap: pretty;
     margin-bottom: 1.5rem;
     font-weight: 600;
     letter-spacing: -0.03em;
+    word-spacing: 0.05em;
     font-size: 1rem;
-    word-break: break-word;
   }
 }
 
