@@ -57,15 +57,15 @@ body {
   flex: 0 0 10svh;
   background-color: transparent;
 
-  
-  &:hover > div {
+
+  &:hover>div {
     animation-play-state: paused;
   }
 }
 
-.reversed > div {
+.reversed>div {
   animation-direction: reverse;
-  
+
   img {
     transform: scaleX(1);
   }
@@ -144,6 +144,7 @@ section {
   }
 
   &[open] {
+
     /* TODO figure out why this lags horribly when opening and closing but only sometimes */
     &::details-content {
       height: auto;
@@ -268,10 +269,8 @@ footer {
   width: round(down, 100%, var(--dot));
   min-height: calc(23 * var(--dot));
   margin: 0 auto;
-  background: url("../assets/footer.svg") 0 calc(3 * var(--dot)) /
-      calc(113 * var(--dot)) calc(16 * var(--dot)) repeat-x,
-    radial-gradient(closest-side, #000 85%, transparent) 0 0 / var(--dot)
-      var(--dot);
+  background: url("../assets/footer.svg") 0 calc(3 * var(--dot)) / calc(113 * var(--dot)) calc(16 * var(--dot)) repeat-x,
+    radial-gradient(closest-side, #000 85%, transparent) 0 0 / var(--dot) var(--dot);
   animation: marquee 12s steps(113) infinite;
 
   &:hover {
@@ -309,6 +308,7 @@ footer {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .vehicle-info::details-content,
   .vehicle-info summary,
   .vehicle-info summary img,
@@ -317,7 +317,7 @@ footer {
   }
 
   #marquee,
-  .strip > div {
+  .strip>div {
     animation: none;
   }
 }

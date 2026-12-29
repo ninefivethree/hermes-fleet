@@ -16,7 +16,7 @@
     flex-direction: column;
     rotate: 180deg;
 
-    > div {
+    >div {
       writing-mode: vertical-rl;
       font-size: 84cqw;
       animation-name: strip-vertical;
@@ -63,7 +63,7 @@
     grid-template-columns: minmax(0, 1fr);
     padding-bottom: 2rem;
 
-    > img {
+    >img {
       order: 1;
       width: 100%;
       margin-top: 0;
