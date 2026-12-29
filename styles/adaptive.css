@@ -1,1 +1,175 @@
-/* TODO!!!!!!!!!!!!!!!!!!!!!!!! */
+#marquee {
+  --dot: clamp(6px, round(down, min(0.6vw, 1svh), 1px), 14px);
+  forced-color-adjust: none;
+}
+
+@media (max-width: 1000px) {
+  body {
+    min-height: 100svh;
+  }
+
+  #hero {
+    flex-direction: row;
+  }
+
+  .strip {
+    flex-direction: column;
+    rotate: 180deg;
+
+    > div {
+      writing-mode: vertical-rl;
+      font-size: 84cqw;
+      animation-name: strip-vertical;
+    }
+
+    img {
+      height: 64cqw;
+      width: 64cqw;
+      margin-inline-end: 150cqw;
+      rotate: 180deg;
+    }
+  }
+
+  .icons {
+    flex-basis: 14vw;
+  }
+
+  main {
+    flex: 1;
+    gap: 0;
+  }
+
+  section {
+    padding: 0 1.25rem;
+  }
+
+  .vehicle-info {
+    summary {
+      padding: 1.25rem 0;
+      font-size: 1.5rem;
+
+      img {
+        width: 1.5rem;
+      }
+    }
+
+    &[open]::details-content {
+      margin-top: -1.75rem;
+    }
+  }
+
+  .vehicle-details {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding-bottom: 2rem;
+
+    > img {
+      order: 1;
+      width: 100%;
+      margin-top: 0;
+      margin-bottom: 1rem;
+    }
+  }
+
+  .vehicle-text {
+    display: contents;
+
+    h1 {
+      order: 0;
+      margin: 0 0 0.75rem;
+      font-size: clamp(2.25rem, 10vw, 3.5rem);
+      line-height: 0.9;
+    }
+
+    ul {
+      order: 0;
+      gap: 0.375rem;
+      margin-bottom: 0.75rem;
+      font-size: clamp(0.7rem, 3.4vw, 1rem);
+    }
+
+    li {
+      padding: 0.125rem 0.25rem;
+    }
+
+    p {
+      order: 2;
+      margin-bottom: 1rem;
+      font-size: 1rem;
+      line-height: 1.2;
+      letter-spacing: -0.035em;
+    }
+  }
+
+  .flipped {
+    .vehicle-text {
+      order: 0;
+    }
+
+    h1 {
+      text-align: right;
+    }
+
+    ul {
+      justify-content: flex-end;
+    }
+  }
+
+  footer {
+    background-color: black;
+  }
+
+  #marquee {
+    --dot: 4px;
+    min-height: calc(23 * var(--dot));
+    background-position: 0 calc(3 * var(--dot)), 0 0;
+    background-size: calc(113 * var(--dot)) calc(17 * var(--dot)),
+      var(--dot) var(--dot);
+  }
+
+  #footer-text {
+    flex-direction: column;
+    align-items: end;
+    gap: 2rem;
+    padding: 1rem 2rem 4rem 2rem;
+  }
+
+  #disclaimer {
+    font-size: 0.625rem;
+    text-align: right;
+  }
+}
+
+@keyframes strip-vertical {
+  to {
+    translate: 0 -50%;
+  }
+}
+
+@media (max-width: 600px) {
+  .vehicle-info {
+    summary {
+      font-size: 1.25rem;
+
+      img {
+        width: 1.25rem;
+      }
+    }
+  }
+
+  .vehicle-text {
+    h1 {
+      font-size: clamp(2rem, 10vw, 3rem);
+    }
+
+    ul {
+      justify-content: space-between;
+      gap: 0.25rem;
+      font-size: clamp(0.6rem, 3.4vw, 0.9rem);
+    }
+
+    p {
+      font-size: clamp(0.75rem, 3.4vw, 0.9rem);
+    }
+  }
+}

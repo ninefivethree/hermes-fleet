@@ -6,6 +6,10 @@
   text-wrap: balance;
 }
 
+.mono {
+  font-family: "Chivo Mono", monospace;
+}
+
 h1 {
   font-size: 3rem;
   letter-spacing: -6%;

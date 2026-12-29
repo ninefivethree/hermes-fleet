@@ -7,7 +7,68 @@ body {
   overflow-x: hidden;
   background-color: #ffce05;
   color: black;
-  padding-top: 3.5rem;
+  gap: 4rem;
+}
+
+#hero {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  height: 100svh;
+  user-select: none;
+}
+
+.strip {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  overflow: clip;
+  container-type: size;
+  background-color: black;
+  color: #f0f0f0;
+
+  div {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    inline-size: max-content;
+    font-size: 84cqh;
+    line-height: 1;
+    font-weight: 500;
+    letter-spacing: -0.06em;
+    animation: strip-horizontal 40s linear infinite;
+  }
+
+  span {
+    padding-inline-end: 0.4em;
+  }
+
+  img {
+    height: 64cqh;
+    width: 64cqh;
+    object-fit: contain;
+    margin-inline-end: 150cqh;
+    filter: brightness(0);
+    transform: scaleX(-1);
+  }
+}
+
+.icons {
+  flex: 0 0 10svh;
+  background-color: transparent;
+
+  
+  &:hover > div {
+    animation-play-state: paused;
+  }
+}
+
+.reversed > div {
+  animation-direction: reverse;
+  
+  img {
+    transform: scaleX(1);
+  }
 }
 
 main {
@@ -15,20 +76,30 @@ main {
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: 4rem;
 }
 
 .content {
   width: 100%;
-  max-width: 1400px;
+  max-width: 1500px;
 }
 
 section {
   padding: 0 2rem;
 }
 
+#disclaimer {
+  width: 100%;
+  text-align: right;
+  display: inline-block;
+  margin-top: 1rem;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+}
+
 .vehicle-info {
   border-bottom: 1px solid;
-  interpolate-size: allow-keywords; /* TODO find an alternative that works in gecko */
+  interpolate-size: allow-keywords;
 
   summary {
     display: flex;
@@ -150,7 +221,6 @@ section {
     line-height: 0.8;
     letter-spacing: -0.06em;
     word-spacing: 0.1em;
-    text-box: trim-both cap alphabetic;
     max-width: 100%;
   }
 
@@ -186,11 +256,68 @@ section {
   margin-top: 0.0625rem;
 }
 
+footer {
+  align-self: stretch;
+  margin-top: auto;
+  background-color: black;
+  display: flex;
+  flex-direction: column;
+}
+
+#marquee {
+  width: round(down, 100%, var(--dot));
+  min-height: calc(23 * var(--dot));
+  margin: 0 auto;
+  background: url("../assets/footer.svg") 0 calc(3 * var(--dot)) /
+      calc(113 * var(--dot)) calc(16 * var(--dot)) repeat-x,
+    radial-gradient(closest-side, #000 85%, transparent) 0 0 / var(--dot)
+      var(--dot);
+  animation: marquee 12s steps(113) infinite;
+
+  &:hover {
+    animation-play-state: paused;
+  }
+}
+
+#footer-text {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  padding: 2rem 4rem;
+  color: #f0f0f0;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.1s;
+  text-align: right;
+
+  a:hover {
+    color: #797979;
+    transition: color 0.025s;
+  }
+}
+
+@keyframes marquee {
+  to {
+    background-position-x: calc(113 * var(--dot)), 0;
+  }
+}
+
+@keyframes strip-horizontal {
+  to {
+    translate: -50% 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .vehicle-info::details-content,
   .vehicle-info summary,
   .vehicle-info summary img,
   .vehicle-info summary span {
     transition: none;
+  }
+
+  #marquee,
+  .strip > div {
+    animation: none;
   }
 }
